@@ -1,0 +1,37 @@
+The key features you should provided in your final project
+(*) scrolling images or actually scrolling div
+
+(*) flipping animaiton at least 3 flips or more
+
+(*) rotate n-side column
+
+(*) Event processing
+the event object is an object the record the states while one event occurs
+
+(*) Create a new DOM element with JavaScript code
+windon.onload = 
+let obj = document.CreateElement('img')
+obj.src = "./images/doll.jpg"
+
+add event listener => obj.addEventListener('event_name', function_name)
+function_name: function definition
+or with anonymous function style, function() => { // implemetation  }
+
+(*) use IIFE: Immdeiately invoked function expression
+
+(*) Switch states between objects more than 3
+1) How to assign a class to a dom object in javascript?
+Switch states between 2 objects and more.
+
+2) to assign a class to a dom object by JavaScript
+obj.className
+obj.classList
+
+(*) About Canvas
+Canvas
+
+(*) About SVG
+
+(*) Learn the CSS Flexbox Layout and CSS Grid Layout from the Internet.
+    And the add the application to your own final project.
+    

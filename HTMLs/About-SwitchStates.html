@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Switch states</title>
+    <style>
+    .container{
+        display: inline-block;
+        position: relative;
+        height: 200px;
+        perspective: 800px;
+        transform-style: preserve-3d;
+    }
+
+    img {
+        width: 200px;
+        height: 200px;
+        border: 2px dashed red;
+        backface-visibility: hidden;
+    }
+
+    .front {
+        position: absolute;
+        transform: rotateY(0deg) translateX(0px) translateZ(0px);
+        transition: 1s linear;
+    }
+
+    .right {
+        position: absolute;
+        transform: rotateY(-45deg) translateX(200px) translateZ(-100px) translateY(-10px);
+        transition: 1s linear;
+    }
+    </style>
+</head>
+<body>
+<h3>Switch States demo</h3>
+<div class="container">
+    <img class='front' src="./images/doll.jpg" alt="">
+    <img class='right' src="./images/alarmclock256.jpg" alt="">
+</div>
+<hr>
+<button onclick="switchStates()">Switch States</button>
+
+<script>
+let frontImg = document.querySelector('.front');
+let rightImg = document.querySelector('.right');
+
+let state = 0
+function switchStates() {
+    state = 1 - state
+    if (state == 0) {
+        frontImg.className = 'front';
+        rightImg.className = 'right';
+    } else {
+        frontImg.className = 'right';
+        rightImg.className = 'front';
+    }
+}
+
+</script>
+</body>
+</html>

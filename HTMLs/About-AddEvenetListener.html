@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+<h3>About EventListener demo</h3>
+<img id='img1' src="./images/alarmclock256.jpg" onclick="addBorder()" alt="">
+
+<img src="./images/doll.jpg" onclick="round(this)" alt="">  <!-- where 'this' is the img element -->
+
+<img src="./images/Conan-4.jpg" onclick="useEvent(event)" alt="">  <!-- pass event object at same time -->
+
+<pre>
+Please check that what the clientX, clientY and offsetX, offsetY are from the Internet.
+</pre>
+
+<script>
+let img1 = document.getElementById('img1');
+
+function addBorder() {
+    img1.style.border = '2px dashed red';
+}
+
+function round(element) {  // ele: the img
+    element.style.borderRadius = '50%';
+}
+
+let e  // for look at the content of 'event' in console mode after click
+function useEvent(evt) {  // evt is the event object while calling the function.
+    console.log(evt.target);  // the element which triggers the event 
+    evt.target.style.border = '2px solid blue';
+    e = evt
+}
+</script>
+
+</body
+</html>

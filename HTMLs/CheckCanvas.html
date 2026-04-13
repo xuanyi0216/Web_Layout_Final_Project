@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="myCanvas" width="400" height="200" style="border:1px solid #000000;">
+  Your browser does not support the Canvas element.
+</canvas>
+<hr>
+<button onclick="draw()">Draw canvas</button>
+<button onclick="checkTransform()">Draw axes</button>
+<button onclick="checkRotate()">checkRotate</button>
+<hr>
+<img src="./pokers/poker.png" alt="">
+
+<script>
+let canvas = document.getElementById('myCanvas');
+let ctx = canvas.getContext('2d');
+
+let pokerImg;
+let pokerW = 71
+let pokerH = 96
+
+window.onload = function() {
+    pokerImg = document.querySelector('img');
+
+    canvas.addEventListener('mousedown', function(event) {
+        drawPoker(0, 1, event.offsetX, event.offsetY)
+    });
+}
+
+// r: 0 ~ 4, c: 0 ~ 12
+function drawCanvas(evt) {
+    ctx.drawImage(pokerImg, evt.clientX, evt.clientY, 100, 140);
+}
+
+function drawPoker(r, c, x, y) {
+    // ctx.translate(50, 50);
+    // ctx.rotate(10 * Math.PI / 180);
+    ctx.drawImage(pokerImg, c*pokerW, r*pokerH, pokerW, pokerH, x, y, pokerW, pokerH);
+    // ctx.resetTransform();
+    // ctx.restore();
+}
+
+function rc2index(r, c) {
+    return r * 13 + c;
+}
+
+function draw() {
+// Draw a rectangle
+    ctx.fillStyle = '#FF0000';
+    ctx.fillRect(20, 20, 150, 100);
+
+    // Draw a circle
+    ctx.beginPath();
+    ctx.arc(300, 70, 50, 0, 2 * Math.PI);
+    ctx.fillStyle = 'green';
+    ctx.fill();
+    ctx.stroke();
+
+    // Draw text
+    ctx.font = '30px 標楷體';
+    // ctx.font = '30px Arial';
+    ctx.fillStyle = 'blue';
+    // ctx.fillText('Hello Canvas', 130, 180);
+    ctx.strokeText('Hello Canvas畫布', 130, 150);
+
+    drawPoker(0, 1, event.clientX, event.clientY)
+}
+
+function checkRotate() {
+    // the axes will follow the commands to rotate first and then translate
+    ctx.rotate(45 * Math.PI / 180);
+    ctx.translate(100, 0);
+    
+    drawPoker(0, 1, 0, 0)
+    ctx.resetTransform();
+    ctx.saveTransform();
+    drawPoker(0, 2, 71, 0)
+}
+
+function checkTransform() {
+    ctx.translate(100, 100);
+    ctx.strokeStyle = 'red';
+    drawAxes()
+    drawPoker(0, 1, 71, 0)
+
+    ctx.strokeStyle = 'blue';
+    ctx.rotate(45 * Math.PI / 180);
+    drawAxes()
+    drawPoker(0, 1, 71, 0)
+}
+
+function drawAxes() {
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(0, 150);
+    ctx.moveTo(0, 0);
+    ctx.lineTo(150, 0);
+    ctx.stroke();
+}
+
+function clearCanvas() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function saveCanvas() {
+    let dataURL = canvas.toDataURL('image/png');
+    console.log(dataURL);
+}
+</script>
+
+</body>
+</html>

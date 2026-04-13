@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<html>
+  <h1>Canvas Demo</h1>
+  <svg width="100" height="100" viewBox="0 0 100 100">
+    <circle cx="50" cy="50" r="25" fill="red" />
+  </svg>
+
+  <hr>
+  <svg width="250" height="250" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+
+  <image 
+    x="10" 
+    y="10" 
+    width="80" 
+    height="80" 
+    href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAYAAAAeP4ixAAABFUlEQVR42u3ZQQ6DMAAEQZ85g1fB36c5oWqG/XbYQeEIErY4v85h1hG9w9g2L/A8v8B7O95bW30fH4eRkZGRkZGRkZGRkZGR0e2e+yv8QyF+C2B+C2B+C2A/B+R33e38y+j4t42RkZGRkZGRkZGRkZGRke3A78Z//Kq+w3/A17zB8/iE1/93/hWkR/h/Bvh7gP93t/d/zWf6A3F/DPhzAP9/DPi/h5GRkZGRkZGRkZGRkZGR7c7vynf6Vn0H/0fRkZGRkZGRkZGRkZGRkZGR0e2e+6v8QyF+C2B+C2A/B+R33e38y+j4t42RkZGRkZGRkZGRkZGRke3A78Z//Kq+w3/A17zB8/iE1/93/hWkR/h/Bvh7gP93t/d/zWf6A3F/DPhzAP9/DPh/BwB/t2nU0T+qewAAAABJRU5ErkJggg==" 
+    preserveAspectRatio="xMidYMid meet" 
+  />
+  
+</svg>
+<hr>
+<canvas id="demo" width="500" height="350" style="border:1px solid #000"></canvas>
+
+<script>
+const canvas = document.getElementById("demo");
+const ctx = canvas.getContext("2d");
+
+// Background
+ctx.fillStyle = "#eee";
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+// Gradient rectangle
+const g = ctx.createLinearGradient(0, 0, 500, 0);
+g.addColorStop(0, "#ff6a00");
+g.addColorStop(1, "#ffd000");
+ctx.fillStyle = g;
+ctx.fillRect(50, 50, 400, 120);
+
+// Circle
+ctx.beginPath();
+ctx.arc(250, 230, 60, 0, Math.PI * 2);
+ctx.fillStyle = "lightblue";
+ctx.fill();
+
+// Text
+ctx.font = "28px Arial";
+ctx.fillStyle = "black";
+ctx.fillText("Canvas Demo Complete!", 90, 330);
+</script>
+
+
+</html>    
+</body>
+</html>

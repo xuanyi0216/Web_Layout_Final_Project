@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    .oval {
+        border-radius: 50%;
+    }
+
+    .border1 {
+        border: 2px solid blue;
+    }
+    .border2 {
+        border: 2px dashed red;
+    }   
+    </style>
+    
+</head>
+<body>
+
+<img src="./images/doll.jpg" alt="">
+
+<button onclick="assignClass()">Add class</button>
+
+<script>
+let img = document.querySelector('img');
+
+let index = 0
+function assignClass() {
+    if (index == 0) {
+        img.className = 'oval';
+    }
+    else if (index == 1) {
+        img.className = 'border1';
+    }
+    else if (index == 2) {
+        img.className = 'border2';
+    }
+
+    index = ++index % 3
+}
+</script>
+</body>
+</html>
